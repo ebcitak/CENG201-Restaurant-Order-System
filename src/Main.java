@@ -5,6 +5,8 @@ public class Main {
         runTask2();
         System.out.println();
         runTask3();
+        System.out.println();
+        runTask4();
     }
 
     public static void runTask1() {
@@ -91,5 +93,49 @@ public class Main {
         // Print the remaining stack
         System.out.println("\nRemaining stack:");
         stack.printStack();
+    }
+
+    public static void runTask4() {
+        System.out.println("========== TASK 4: INTEGRATED RESTAURANT SYSTEM ==========");
+        RestaurantSystem system = new RestaurantSystem();
+
+        // 1. Add 10 orders (intentionally mixed orderTime values to demonstrate sorting)
+        system.addOrder(new Order(401, "Kerem Yildiz", 1, 3, 1700005500L));
+        system.addOrder(new Order(402, "Merve Kurt", 2, 2, 1700005100L));
+        system.addOrder(new Order(403, "Ozan Polat", 3, 4, 1700005900L));
+        system.addOrder(new Order(404, "Ece Ozkan", 4, 1, 1700005300L));
+        system.addOrder(new Order(405, "Hakan Bulut", 5, 5, 1700005000L));
+        system.addOrder(new Order(406, "Buse Cetin", 6, 2, 1700005700L));
+        system.addOrder(new Order(407, "Tarik Dogan", 7, 3, 1700005200L));
+        system.addOrder(new Order(408, "Irem Sari", 8, 2, 1700005800L));
+        system.addOrder(new Order(409, "Yusuf Tekin", 9, 4, 1700005400L));
+        system.addOrder(new Order(410, "Nazli Erdem", 10, 1, 1700005600L));
+
+        // 2. Add 5 food preparation requests
+        system.addFoodRequest(new FoodRequest(401, 3, 1700005510L));
+        system.addFoodRequest(new FoodRequest(402, 2, 1700005110L));
+        system.addFoodRequest(new FoodRequest(403, 4, 1700005910L));
+        system.addFoodRequest(new FoodRequest(404, 1, 1700005310L));
+        system.addFoodRequest(new FoodRequest(405, 5, 1700005010L));
+
+        // 3. Add 2 initial completed order records
+        system.addCompletedOrder(new CompletedOrderRecord(398, "Ali Veli", 1700004800L));
+        system.addCompletedOrder(new CompletedOrderRecord(399, "Fatma Kaya", 1700004900L));
+
+        // 4. Process 4 food requests
+        System.out.println("Processing 4 food requests:");
+        for (int i = 0; i < 4; i++) {
+            system.processFoodRequest();
+        }
+
+        // 5. Print the final system state before sorting
+        System.out.println("\nFinal System State (Before Sorting):");
+        system.printSystemState();
+
+        // 6. Sort remaining active orders by waiting time (ascending orderTime) and print
+        System.out.println("\nSorting remaining active orders by waiting time (Merge Sort)...");
+        system.sortOrdersByWaitingTime();
+        System.out.println("Active Orders Sorted by Waiting Time (Longest waiting first):");
+        system.printActiveOrders();
     }
 }
