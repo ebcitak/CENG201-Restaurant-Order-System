@@ -3,6 +3,8 @@ public class Main {
         runTask1();
         System.out.println();
         runTask2();
+        System.out.println();
+        runTask3();
     }
 
     public static void runTask1() {
@@ -64,5 +66,30 @@ public class Main {
         // Print the remaining queue
         System.out.println("\nRemaining queue (size=" + foodQueue.size() + "):");
         foodQueue.printQueue();
+    }
+
+    public static void runTask3() {
+        System.out.println("========== TASK 3: COMPLETED ORDER STACK (LIFO) ==========");
+        CompletedOrderStack stack = new CompletedOrderStack();
+
+        // Add 5 completed order records
+        stack.push(new CompletedOrderRecord(301, "Elif Sahin", 1700002000L));
+        stack.push(new CompletedOrderRecord(302, "Burak Ozturk", 1700002150L));
+        stack.push(new CompletedOrderRecord(303, "Selin Arslan", 1700002300L));
+        stack.push(new CompletedOrderRecord(304, "Emre Koc", 1700002450L));
+        stack.push(new CompletedOrderRecord(305, "Deniz Aksoy", 1700002600L));
+
+        System.out.println("Most recent record (peek): " + stack.peek());
+
+        // Process (pop) 2 records
+        System.out.println("\nPopping 2 most recent records (LIFO):");
+        for (int i = 0; i < 2; i++) {
+            CompletedOrderRecord popped = stack.pop();
+            System.out.println("  Popped: " + popped);
+        }
+
+        // Print the remaining stack
+        System.out.println("\nRemaining stack:");
+        stack.printStack();
     }
 }
