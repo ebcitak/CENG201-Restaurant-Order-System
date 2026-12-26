@@ -1,6 +1,8 @@
 public class Main {
     public static void main(String[] args) {
         runTask1();
+        System.out.println();
+        runTask2();
     }
 
     public static void runTask1() {
@@ -34,5 +36,33 @@ public class Main {
         // Print the final list
         System.out.println("\nFinal order list:");
         orderList.printList();
+    }
+
+    public static void runTask2() {
+        System.out.println("========== TASK 2: FOOD PREPARATION QUEUE (FIFO) ==========");
+        FoodQueue foodQueue = new FoodQueue();
+
+        // Add 8 food preparation requests
+        foodQueue.enqueue(new FoodRequest(201, 2, 1700001000L));
+        foodQueue.enqueue(new FoodRequest(202, 4, 1700001100L));
+        foodQueue.enqueue(new FoodRequest(203, 1, 1700001200L));
+        foodQueue.enqueue(new FoodRequest(204, 3, 1700001300L));
+        foodQueue.enqueue(new FoodRequest(205, 5, 1700001400L));
+        foodQueue.enqueue(new FoodRequest(206, 2, 1700001500L));
+        foodQueue.enqueue(new FoodRequest(207, 3, 1700001600L));
+        foodQueue.enqueue(new FoodRequest(208, 1, 1700001700L));
+
+        System.out.println("Initial queue size: " + foodQueue.size());
+
+        // Process (dequeue) 3 requests
+        System.out.println("\nProcessing 3 requests (FIFO):");
+        for (int i = 0; i < 3; i++) {
+            FoodRequest processed = foodQueue.dequeue();
+            System.out.println("  Processed: " + processed);
+        }
+
+        // Print the remaining queue
+        System.out.println("\nRemaining queue (size=" + foodQueue.size() + "):");
+        foodQueue.printQueue();
     }
 }
